@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kiss Day ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+
+/* BACKGROUND */
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(
+    -45deg,
+    #5a0f2e,
+    #7a1c3c,
+    #a8325a,
+    #7a1c3c,
+    #5a0f2e
+  );
+  background-size: 400% 400%;
+  animation: gradientMove 12s ease infinite;
+  font-family: 'Poppins', sans-serif;
+  overflow: hidden;
+
+}
+
+body, 
+h1, h2, h3, h4, h5, h6, 
+p, span, div, 
+button {
+  color: #ffffff;
+}
+
+#messageBox {
+  white-space: pre-line;
+}
+
+
+/* GLOWING KISS EFFECT */
+.kiss-glow {
+
+  font-size: 80px;
+
+  animation: kissGlow 1.5s ease-in-out infinite alternate;
+
+}
+
+@keyframes kissGlow {
+
+  0% {
+    transform: scale(1);
+    text-shadow:
+      0 0 5px rgba(255,255,255,0.4),
+      0 0 10px rgba(255,100,150,0.5),
+      0 0 20px rgba(255,50,120,0.6);
+  }
+
+  100% {
+    transform: scale(1.2);
+    text-shadow:
+      0 0 10px rgba(255,255,255,0.7),
+      0 0 20px rgba(255,80,140,0.8),
+      0 0 40px rgba(255,30,100,1);
+  }
+
+}
+
+
+/* FLIP CONTAINER PERSPECTIVE */
+.page {
+  transform-style: preserve-3d;
+  transition: transform 0.8s ease, opacity 0.8s ease;
+}
+
+/* flip out animation */
+.page.flip-out {
+  transform: rotateY(-90deg);
+  opacity: 0;
+}
+
+/* flip in animation */
+.page.flip-in {
+  transform: rotateY(0deg);
+  opacity: 1;
+}
+
+/* TEXT TRANSITION */
+.card h1,
+.card h2,
+.card p,
+.card button {
+
+  opacity: 0;
+  transform: translateY(20px);
+  animation: textFade 1s ease forwards;
+
+}
+
+@keyframes textFade {
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+}
+
+.tap {
+
+  color: white;
+  font-size: 14px;
+  margin-top: 8px;
+  opacity: 0.7;
+  animation: tapBlink 1.5s infinite;
+
+}
+
+@keyframes tapBlink {
+
+  0%,100% { opacity: 0.3; }
+  50% { opacity: 1; }
+
+}
+
+@keyframes gradientMove {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* FLOATING EMOJIS */
+.emoji{
+position:absolute;
+font-size:22px;
+animation:floatUp linear infinite;
+opacity:0.8;
+}
+
+@keyframes floatUp{
+from{transform:translateY(100vh);opacity:0;}
+to{transform:translateY(-10vh);opacity:1;}
+}
+
+/* PAGES */
+.page{
+position:absolute;
+width:100%;
+height:100%;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+opacity:0;
+pointer-events:none;
+transition:1s;
+padding:20px;
+box-sizing:border-box;
+text-align:center;
+}
+
+.page.active{
+opacity:1;
+pointer-events:auto;
+}
+
+/* GLASS CARD */
+.card{
+background:rgba(255,255,255,0.08);
+backdrop-filter:blur(15px);
+padding:30px;
+border-radius:20px;
+box-shadow:0 0 40px rgba(0,0,0,0.4);
+max-width:600px;
+}
+
+/* BUTTON */
+button{
+margin-top:20px;
+padding:12px 25px;
+border:none;
+border-radius:25px;
+background:linear-gradient(45deg,#7a1c3c,#a8325a);
+color:white;
+font-size:16px;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.08);
+box-shadow:0 0 20px rgba(168,50,90,0.8);
+}
+
+/* LOCK */
+.lock{
+font-size:80px;
+cursor:pointer;
+}
+
+/* HEART */
+.heart{
+font-size:60px;
+opacity:0;
+transition:1s;
+}
+
+.heart.show{
+opacity:1;
+transform:scale(1.2);
+}
+
+/* ENVELOPE */
+.envelope{
+font-size:80px;
+cursor:pointer;
+}
+
+/* HEARTBEAT LINE */
+#line{
+width:300px;
+height:2px;
+background:white;
+margin:20px auto;
+position:relative;
+overflow:hidden;
+}
+
+.pulse{
+position:absolute;
+width:100px;
+height:2px;
+background:red;
+animation:pulseMove 1s infinite;
+}
+
+@keyframes pulseMove{
+from{left:-100px;}
+to{left:300px;}
+}
+
+/* HEARTBEAT HEART */
+.beatHeart{
+font-size:60px;
+opacity:0;
+}
+
+.beatHeart.show{
+opacity:1;
+animation:beat 1s infinite;
+}
+
+@keyframes beat{
+0%,100%{transform:scale(1);}
+50%{transform:scale(1.3);}
+}
+
+/* KISS */
+.kiss{
+font-size:70px;
+opacity:0;
+}
+
+.kiss.show{
+opacity:1;
+animation:beat 1s infinite;
+}
+
+</style>
+</head>
+<body>
+
+<!-- PAGE 1 -->
+<div class="page active" id="page1">
+<div class="card">
+<h2>This message is locked ❤️</h2>
+<div class="lock" onclick="unlock()">🔒</div>
+<div class="tap">tap</div>
+<div class="heart" id="heart" style="display:none;">❤️</div>
+<p id="p1text" style="display:none;">
+Only you were meant to see this...🤫<br>
+Happy Kiss Day, Babe &lt;3<br>
+With every kiss you give me, I fall for you all over again... I love you 😋
+</p>
+<button id="p1btn" style="display:none;" onclick="nextPage(2)">Notes for you 💌</button>
+</div>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="page2">
+<div class="card">
+<div class="envelope" onclick="openEnvelope()">💌</div>
+<div class="tap">tap</div>
+<p id="p2text"></p>
+<button id="p2btn" onclick="flipNextPage(3)">And... you know what 🫣</button>
+</div>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="page3">
+<div class="card">
+<div id="line"><div class="pulse"></div></div>
+<div class="beatHeart" id="heartBeat">❤️</div>
+<div class="kiss" id="kiss1"></div>
+<p>You make my heart feel alive, just like this 🫠</p>
+<button id="p3btn" style="display:none;" onclick="nextPage(4)">One more thing...🤭</button>
+</div>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page" id="page4">
+<div class="card">
+<p>
+Your kiss is the spark that ignites my heart, and honestly, a day without it feels empty...<br> Your lips are my favorite destination, and I promise to kiss you until all your worries fade away 😚<br><br>
+So do you promise to be my forever kisser?🥺
+</p>
+<button onclick="flipNextPage(5)">Absolutely 😍</button>
+<button onclick="flipNextPage(5)">Can't wait to 😋</button>
+</div>
+</div>
+
+<!-- PAGE 5 -->
+<div class="page" id="page5">
+<div class="card">
+<p>
+Aww babe, I knew it 🥹<br> Every kiss from you is a sweet reminder that I am the luckiest person alive....<br> Every time our lips meet, I feel a rush of magic that tells me I’m exactly where I belong 🙂‍↔️<br> Your kisses are not just affection; they are the sweetest, most comforting assurance that I am yours and you are mine 😌<br>I want to spend this day, and all the days to come, stealing kisses from you, Stolen kisses hit different 😉
+</p>
+<button onclick="flipNextPage(6)">One last surprise 🤍 </button>
+</div>
+</div>
+
+<!-- PAGE 6 -->
+<div class="page" id="page6">
+<div class="card">
+<div class="beatHeart show">😗</div>
+<div class="kiss show"></div>
+<p>
+On this special day, I'm sending you my love wrapped in the sweetest kisses... This kiss is all yours... 😋
+</p>
+<button onclick="nextPage(7)">Kiss me back?..🤭</button>
+</div>
+</div>
+
+<!-- PAGE 7 -->
+<div class="page" id="page7">
+<div class="card">
+<div class="kiss-glow">💋</div>
+<p>
+Aww... Thank you for that kiss, my love 😋<br> It was exactly what I needed, to feel special and adored today....<br> You have this amazing way of making my heart melt, even with the smallest gesture 🤭<br> You have no idea how much I love the way you kiss me 🫠<br> Your kisses always bring me so much warmth and happiness, and I’m so incredibly lucky to be yours 🥹 I love you more than words can ever say &lt;3
+</p>
+</div>
+</div>
+
+<script>
+
+/* PAGE SWITCH */
+function nextPage(num){
+document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+document.getElementById("page"+num).classList.add("active");
+
+if(num===3){
+setTimeout(()=>{
+heartBeat.classList.add("show");
+kiss1.classList.add("show");
+p3btn.style.display="inline-block";
+},1500);
+}
+}
+document.getElementById("p2btn").style.display = "none";
+
+function flipNextPage(nextPageNumber) {
+
+  const currentPage = document.querySelector(".page.active");
+  const nextPage = document.getElementById("page" + nextPageNumber);
+
+  currentPage.classList.add("flip-out");
+
+  setTimeout(() => {
+
+    currentPage.classList.remove("active", "flip-out");
+
+    nextPage.classList.add("active", "flip-in");
+
+    setTimeout(()=>{
+      nextPage.classList.remove("flip-in");
+    },800);
+
+    /* FIX: trigger heartbeat when page 3 opens */
+    if(nextPageNumber === 3){
+
+      setTimeout(()=>{
+
+        document.getElementById("heartBeat").classList.add("show");
+
+        document.getElementById("kiss1").classList.add("show");
+
+        document.getElementById("p3btn").style.display="inline-block";
+
+      },800);
+
+    }
+
+  }, 800);
+
+}
+
+/* LOCK */
+function unlock(){
+
+// show heart
+document.getElementById("heart").style.display="block";
+setTimeout(()=>{
+document.getElementById("heart").classList.add("show");
+},100);
+
+// show message
+setTimeout(()=>{
+document.getElementById("p1text").style.display="block";
+},600);
+
+// show button
+setTimeout(()=>{
+document.getElementById("p1btn").style.display="inline-block";
+},1200);
+
+}
+
+/* ENVELOPE TEXT TYPE */
+function openEnvelope(){
+
+const text = `My favorite place in the world is right in your arms, sealed with a kiss 🥹
+A kiss from you is the best gift I could ever ask for, brightening my darkest days instantly...
+
+Thank you for making my life so magical with your love 😌
+I can’t imagine a day without your kiss—and it feels so bad to go without feeling your kisses for so long 😩`;
+
+let i = 0;
+
+const message = document.getElementById("p2text");
+const button = document.getElementById("p2btn");
+
+button.style.display = "none";
+message.innerHTML = "";
+
+// split text into characters AND line breaks safely
+const parts = text.split("\n");
+
+function typeLine(lineIndex){
+
+if(lineIndex >= parts.length){
+
+// show button after typing finishes
+setTimeout(()=>{
+button.style.display="inline-block";
+button.style.opacity="0";
+button.style.transform="translateY(20px)";
+
+setTimeout(()=>{
+button.style.transition="0.8s";
+button.style.opacity="1";
+button.style.transform="translateY(0)";
+},50);
+
+},500);
+
+return;
+}
+
+let charIndex = 0;
+const line = parts[lineIndex];
+
+function typeChar(){
+
+if(charIndex < line.length){
+message.innerHTML += line.charAt(charIndex);
+charIndex++;
+setTimeout(typeChar, 30);
+}
+else{
+// add line break AFTER line finishes
+message.innerHTML += "<br>";
+setTimeout(()=>typeLine(lineIndex+1), 200);
+}
+
+}
+
+typeChar();
+
+}
+
+typeLine(0);
+
+}
+
+/* FLOATING EMOJIS */
+function createEmoji(){
+const e=document.createElement("div");
+e.className="emoji";
+e.innerHTML="😚";
+e.style.left=Math.random()*window.innerWidth+"px";
+e.style.animationDuration=(4+Math.random()*4)+"s";
+document.body.appendChild(e);
+setTimeout(()=>e.remove(),8000);
+}
+
+setInterval(createEmoji,400);
+
+</script>
+
+</body>
+</html>
